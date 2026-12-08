@@ -39,6 +39,7 @@
   };
 
   const QUICK_KEYWORDS = [
+    'Reddit',
     'December Update',
     'Caps Lock',
     'OLED',
@@ -54,8 +55,9 @@
   ];
 
   const SECTION_META = {
-    for_you: { title: 'Top stories', subtitle: 'Personalized mix of breaking Googlebooks coverage' },
+    for_you: { title: 'Top stories', subtitle: 'Personalized mix of breaking Googlebooks news & Reddit threads' },
     headlines: { title: 'Headlines', subtitle: 'Major multi-source Googlebooks developments' },
+    reddit: { title: 'Reddit Discussions', subtitle: 'Live community threads from r/Googlebook, r/Android & r/chromeos' },
     os: { title: 'Googlebook OS & Updates', subtitle: 'System builds, Chrome 158, Virtual Desks & key remapping' },
     hardware: { title: 'Googlebook Hardware', subtitle: 'Acer, ASUS, Lenovo Duet, Dell XPS & OLED convertibles' },
     reviews: { title: 'Reviews & Analysis', subtitle: 'Hands-on laptop benchmarks and long-term testing' },
@@ -152,6 +154,9 @@
   }
 
   function getPublisherStyle(source) {
+    if (String(source || '').startsWith('Reddit')) {
+      return { bg: '#ff4500', label: 'r/' };
+    }
     if (PUBLISHER_STYLES[source]) return PUBLISHER_STYLES[source];
     let hash = 0;
     for (let i = 0; i < source.length; i++) {
@@ -225,6 +230,8 @@
       article.title + ' ' +
       article.summary + ' ' +
       article.source + ' ' +
+      (article.author || '') + ' ' +
+      (article.subreddit || '') + ' ' +
       (article.tags || []).join(' ') + ' ' +
       (article.clusterTitle || '')
     ).toLowerCase();
@@ -262,9 +269,11 @@
       // Section filter (when on Home tab)
       if (state.navTab === 'home') {
         if (state.section === 'for_you') {
-          // All in-scope Googlebooks stories
+          // All in-scope Googlebooks news & Reddit threads
+        } else if (state.section === 'reddit') {
+          if (!a.isReddit && !String(a.source || '').startsWith('Reddit')) return false;
         } else if (state.section === 'headlines') {
-          // Headlines emphasizes high-authority or multi-source coverage
+          if (a.isReddit) return false;
           if ((a.relevance || 80) < 82 && (clusterCounts[a.clusterId] || 1) < 2) return false;
         } else if (a.category !== state.section) {
           return false;
@@ -361,10 +370,14 @@
     const hasActiveKeyword = getActiveHighlightTerms().length > 0;
     const savedBadge = isSaved ? ' &bull; <span style="color:var(--gn-blue);font-weight:600;">Saved</span>' : '';
 
+    const authorSpan = article.author
+      ? ' <span style="color:var(--gn-text-muted);font-weight:400;">&bull; ' + highlightText(article.author) + '</span>'
+      : '';
+
     const pubRowHtml =
       '<div class="gn-pub-row">' +
       '<span class="gn-pub-icon" style="background-color:' + pub.bg + ';">' + escapeHtml(pub.label) + '</span>' +
-      '<span class="gn-pub-name">' + highlightText(article.source) + '</span>' +
+      '<span class="gn-pub-name">' + highlightText(article.source) + authorSpan + '</span>' +
       '</div>';
 
     const footerHtml =
@@ -397,7 +410,7 @@
       );
     }
 
-    const snippetHtml = hasActiveKeyword
+    const snippetHtml = (hasActiveKeyword || article.isReddit)
       ? '<p class="gn-snippet">' + highlightText(article.summary) + '</p>'
       : '';
 
@@ -859,9 +872,10 @@
 
     openModal(
       '<div class="gn-sheet-header">' +
-        '<div class="gn-pub-row" style="margin:0;">' +
+        '<div class="gn-pub-row" style="margin:0;flex-wrap:wrap;">' +
           '<span class="gn-pub-icon" style="width:22px;height:22px;background-color:' + pub.bg + ';">' + escapeHtml(pub.label) + '</span>' +
           '<span style="font-size:14px;font-weight:600;">' + escapeHtml(article.source) + '</span>' +
+          (article.author ? '<span style="font-size:12px;color:var(--gn-text-muted);">&bull; ' + escapeHtml(article.author) + '</span>' : '') +
           '<span style="font-size:12px;color:var(--gn-text-muted);">&bull; ' + escapeHtml(formatRelativeTime(article.timestamp)) + '</span>' +
         '</div>' +
         '<button type="button" class="gn-icon-btn" id="btn-modal-close" aria-label="Close">&times;</button>' +
@@ -874,7 +888,7 @@
       '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;">' + tagsHtml + '</div>' +
       '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">' +
         '<a class="gn-primary-cta" href="' + escapeHtml(article.link) + '" target="_blank" rel="noopener noreferrer">' +
-          'Read on ' + escapeHtml(article.source) + ' &#8599;' +
+          (article.isReddit ? 'View thread on ' + escapeHtml(article.subreddit || 'Reddit') : 'Read on ' + escapeHtml(article.source)) + ' &#8599;' +
         '</a>' +
         '<button type="button" class="gn-seemore-btn" id="btn-reader-save" style="padding:10px 16px;">' +
           (isSaved ? '&#9733; Saved' : '&#9734; Save story') +
@@ -1196,6 +1210,15 @@
     speakCurrentQueueItem();
   }
 
+  function parseUtcDateString(pubDateStr) {
+    const raw = String(pubDateStr || '').trim();
+    const normalized = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(raw)
+      ? raw.replace(' ', 'T') + 'Z'
+      : raw;
+    const parsed = Date.parse(normalized);
+    return Number.isNaN(parsed) ? Date.now() : parsed;
+  }
+
   function classifyClientRssItem(rawTitle, link, pubDateStr) {
     let title = String(rawTitle || '').trim();
     let source = 'Google News';
@@ -1240,8 +1263,7 @@
       tags.push('Lenovo', 'Detachable');
     }
 
-    const parsed = Date.parse(pubDateStr);
-    const timestamp = Number.isNaN(parsed) ? Date.now() : parsed;
+    const timestamp = parseUtcDateString(pubDateStr);
     return {
       title,
       source,
@@ -1258,13 +1280,97 @@
     };
   }
 
+  function parseLiveRedditItem(it) {
+    if (!it || !it.title) return null;
+    const title = String(it.title).replace(/\u200b/g, '').trim();
+    const link = String(it.link || '');
+    const subMatch = link.match(/reddit\.com\/(r\/[^/]+)\//i);
+    const subreddit = subMatch ? subMatch[1] : 'r/Googlebook';
+    const tl = title.toLowerCase();
+
+    if (subreddit.toLowerCase() !== 'r/googlebook' && !tl.includes('googlebook')) {
+      return null;
+    }
+
+    const author = String(it.author || '').replace(/^\/u\//i, 'u/').trim();
+    const rawHtml = String(it.content || it.description || '');
+    const plain = rawHtml
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/submitted by\s+\/u\/\S+[\s\S]*/i, '')
+      .replace(/\[link\]|\[comments\]/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    const summary = plain && plain.toLowerCase() !== 'comments'
+      ? plain.slice(0, 280)
+      : 'Community discussion thread on ' + subreddit + (author ? ' posted by ' + author : '') + ' covering Googlebooks hardware, OS updates, and daily workflows.';
+
+    let category = 'os';
+    if (/acer|asus|lenovo|duet|dell|xps|15 inch|hardware/.test(tl)) category = 'hardware';
+    else if (/rough edges|two weeks|opinions|success|why people buying|quitting|worst launch|don't buy|not a chromebook/.test(tl)) category = 'reviews';
+
+    let clusterId = 'googlebook-platform-reviews';
+    let clusterTitle = 'Googlebook Platform Hands-On & Industry Analysis';
+    let image = 'browser_workspace.jpg';
+    const tags = ['Reddit', subreddit];
+
+    if (/december|quick insert|november update|new update/.test(tl)) {
+      clusterId = 'december-os-update';
+      clusterTitle = 'Googlebook OS December 2026 Update Rollout';
+      image = /quick insert|caps lock/.test(tl) ? 'keyboard_thumb.jpg' : 'os_hero.jpg';
+      tags.push('December Update', 'Googlebook OS');
+    } else if (/acer/.test(tl)) {
+      clusterId = 'acer-googlebook-14';
+      clusterTitle = 'Acer Googlebook 14 Global Launch & Reviews';
+      image = 'convertible_hero.jpg';
+      tags.push('Acer', 'Hardware');
+    } else if (/lenovo|duet|15 inch/.test(tl)) {
+      clusterId = 'lenovo-googlebook';
+      clusterTitle = 'Lenovo Googlebook 15 & Detachable Duet 13';
+      image = 'detachable_thumb.jpg';
+      tags.push('Lenovo', 'Hardware');
+    } else if (/linux|lineageos|root|foldlink|terminal|doodlebook/.test(tl)) {
+      clusterId = 'reddit-community-mods';
+      clusterTitle = 'Reddit Community Mods, Linux & Android Tools';
+      image = 'ai_chip_thumb.jpg';
+      tags.push('Googlebook OS', 'Linux');
+    } else {
+      tags.push('Googlebooks');
+    }
+
+    const timestamp = parseUtcDateString(it.pubDate);
+    return {
+      title,
+      source: 'Reddit · ' + subreddit,
+      sourceUrl: 'https://www.reddit.com/' + subreddit + '/',
+      author,
+      subreddit,
+      isReddit: true,
+      link: link || 'https://www.reddit.com/r/Googlebook/',
+      isoDate: new Date(timestamp).toISOString(),
+      timestamp,
+      category,
+      clusterId,
+      clusterTitle,
+      image,
+      summary,
+      tags,
+      relevance: subreddit.toLowerCase() === 'r/googlebook' ? 91 : 87
+    };
+  }
+
   function mergeIncomingArticles(incoming) {
     const seen = new Set();
     const merged = [];
     incoming.concat(state.articles).forEach((item, idx) => {
-      const norm = item.title.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 46);
-      if (seen.has(norm)) return;
-      seen.add(norm);
+      const key = (item.isReddit ? 'rd:' : 'nw:') + item.title.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 46);
+      if (seen.has(key)) return;
+      seen.add(key);
       merged.push({ ...item, id: item.id || 'm-' + (idx + 1) });
     });
     merged.sort((a, b) => b.timestamp - a.timestamp);
@@ -1274,51 +1380,66 @@
     return merged.length;
   }
 
-  // Live Google News RSS Sync (Node /api/news backend + client-side RSS fallback for GitHub Pages)
+  // Live Google News + Reddit RSS Sync (Node /api/news backend + client-side rss2json for GitHub Pages)
   async function syncLiveRssFeed(showFeedback) {
     if (window.location.protocol === 'file:') {
-      if (showFeedback) showToast('Feed up to date (' + getFilteredAndSortedArticles().length + ' stories)');
+      if (showFeedback) showToast('Feed up to date (' + getFilteredAndSortedArticles().length + ' stories & posts)');
       return;
     }
     const refreshBtn = document.getElementById('btn-refresh-feed');
     refreshBtn.classList.add('active');
     try {
-      let syncedCount = 0;
+      const incoming = [];
+      let usedBackend = false;
+
       if (!window.location.hostname.endsWith('github.io')) {
-        const res = await fetch('api/news', { cache: 'no-store' });
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.ok && Array.isArray(data.articles) && data.articles.length > 0) {
-            syncedCount = mergeIncomingArticles(data.articles);
-          }
-        }
-      }
-      if (!syncedCount) {
-        const rssTarget = encodeURIComponent('https://news.google.com/rss/search?q=Googlebooks&hl=en-US&gl=US&ceid=US:en');
-        const res2 = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + rssTarget);
-        if (res2.ok) {
-          const json2 = await res2.json();
-          if (json2 && Array.isArray(json2.items) && json2.items.length > 0) {
-            const parsedItems = json2.items
-              .map((it) => classifyClientRssItem(it.title, it.link, it.pubDate))
-              .filter(Boolean);
-            if (parsedItems.length > 0) {
-              syncedCount = mergeIncomingArticles(parsedItems);
+        try {
+          const res = await fetch('api/news', { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.ok && Array.isArray(data.articles) && data.articles.length > 0) {
+              incoming.push.apply(incoming, data.articles);
+              usedBackend = true;
             }
           }
-        }
+        } catch (_) {}
+      }
+
+      if (!usedBackend) {
+        const rssEndpoints = [
+          { type: 'news', url: 'https://news.google.com/rss/search?q=Googlebooks&hl=en-US&gl=US&ceid=US:en' },
+          { type: 'reddit', url: 'https://www.reddit.com/r/Googlebook/new/.rss' },
+          { type: 'reddit', url: 'https://www.reddit.com/r/Googlebook/.rss' },
+          { type: 'reddit', url: 'https://www.reddit.com/search.rss?q=%22Googlebooks%22+OR+%22Googlebook%22&sort=new' }
+        ];
+        const settled = await Promise.allSettled(
+          rssEndpoints.map((ep) =>
+            fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(ep.url))
+              .then((r) => (r.ok ? r.json() : null))
+              .then((json) => ({ type: ep.type, items: (json && json.items) || [] }))
+          )
+        );
+        settled.forEach((res) => {
+          if (res.status !== 'fulfilled' || !res.value) return;
+          res.value.items.forEach((it) => {
+            const parsed = res.value.type === 'reddit'
+              ? parseLiveRedditItem(it)
+              : classifyClientRssItem(it.title, it.link, it.pubDate);
+            if (parsed) incoming.push(parsed);
+          });
+        });
+      }
+
+      if (incoming.length > 0) {
+        mergeIncomingArticles(incoming);
       }
       if (showFeedback) {
         const visibleCount = getFilteredAndSortedArticles().length;
-        showToast(
-          syncedCount
-            ? 'Synced live Googlebooks feed (' + visibleCount + ' stories)'
-            : 'Showing latest Googlebooks stories (' + visibleCount + ')'
-        );
+        showToast('Synced live news & Reddit posts (' + visibleCount + ' items)');
       }
     } catch (_) {
       if (showFeedback) {
-        showToast('Feed ready (' + getFilteredAndSortedArticles().length + ' Googlebooks stories)');
+        showToast('Feed ready (' + getFilteredAndSortedArticles().length + ' news & Reddit items)');
       }
     } finally {
       refreshBtn.classList.remove('active');

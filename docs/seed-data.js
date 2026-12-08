@@ -1,5 +1,52 @@
 window.GOOGLEBOOKS_SEED_ARTICLES = [
   {
+    "title": "Linux USB Live Image for Acer Googlebook 14",
+    "source": "Reddit \u00b7 r/Googlebook",
+    "sourceUrl": "https://www.reddit.com/r/Googlebook/",
+    "author": "u/ReverseOnceAgain",
+    "subreddit": "r/Googlebook",
+    "isReddit": true,
+    "link": "https://www.reddit.com/r/Googlebook/comments/1yg0w4d/linux_usb_live_image_for_acer_googlebook_14/",
+    "isoDate": "2026-12-08T16:04:21+00:00",
+    "timestamp": 1796745861000,
+    "category": "hardware",
+    "clusterId": "acer-googlebook-14",
+    "clusterTitle": "Acer Googlebook 14 Global Launch & Reviews",
+    "image": "convertible_hero.jpg",
+    "summary": "Hey! I built some live .img that you can flash to a USB drive, they will boot up like you're used to. Three Linux distributions are supported: Fedora/Ubuntu/openSUSE. If you are interested in installing Linux to your Acer Googlebook 14 come visit my website. Only a USB flash driv",
+    "tags": [
+      "Reddit",
+      "r/Googlebook",
+      "Acer",
+      "Hardware"
+    ],
+    "relevance": 91,
+    "id": "gb-1"
+  },
+  {
+    "title": "Is the Googlebook actually a success?",
+    "source": "Reddit \u00b7 r/Googlebook",
+    "sourceUrl": "https://www.reddit.com/r/Googlebook/",
+    "author": "u/niceone011",
+    "subreddit": "r/Googlebook",
+    "isReddit": true,
+    "link": "https://www.reddit.com/r/Googlebook/comments/1yfzuyv/is_the_googlebook_actually_a_success/",
+    "isoDate": "2026-12-08T15:22:03+00:00",
+    "timestamp": 1796743323000,
+    "category": "reviews",
+    "clusterId": "googlebook-platform-reviews",
+    "clusterTitle": "Googlebook Platform Hands-On & Industry Analysis",
+    "image": "browser_workspace.jpg",
+    "summary": "https://www.swif.ai/blog/googlebook-statistics Found this article which indicates the Googlebook is doing well in terms of a bullish demand \ud83d\ude0e Hadley Mcintosh. \u201cGoogle Book Statistics for 2026: Sales Predictions, User Forecasts & Googlebook Market Opportunity.\"",
+    "tags": [
+      "Reddit",
+      "r/Googlebook",
+      "Googlebooks"
+    ],
+    "relevance": 91,
+    "id": "gb-2"
+  },
+  {
     "title": "Chrome for Android is finally getting proper multi-profile support on Googlebook",
     "source": "Chrome Unboxed",
     "sourceUrl": "https://chromeunboxed.com",
@@ -17,7 +64,53 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Browser"
     ],
     "relevance": 95,
-    "id": "gb-1"
+    "id": "gb-3"
+  },
+  {
+    "title": "Google's website notifications don't work",
+    "source": "Reddit \u00b7 r/Googlebook",
+    "sourceUrl": "https://www.reddit.com/r/Googlebook/",
+    "author": "u/steelbreeze9",
+    "subreddit": "r/Googlebook",
+    "isReddit": true,
+    "link": "https://www.reddit.com/r/Googlebook/comments/1yfvsah/googles_website_notifications_dont_work/",
+    "isoDate": "2026-12-08T12:06:58+00:00",
+    "timestamp": 1796731618000,
+    "category": "os",
+    "clusterId": "googlebook-platform-reviews",
+    "clusterTitle": "Googlebook Platform Hands-On & Industry Analysis",
+    "image": "browser_workspace.jpg",
+    "summary": "The problem is at Google , because I get notifications from Twitter. Has anybody gotten notifications from Calendar, Gmail, and YouTube in their Googlebook? I don't mean notifications via Cast My Apps, I mean a Chrome notification from said \"apps\" (Web sites). And because Google",
+    "tags": [
+      "Reddit",
+      "r/Googlebook",
+      "Googlebooks"
+    ],
+    "relevance": 91,
+    "id": "gb-4"
+  },
+  {
+    "title": "artcraft on googlebooks",
+    "source": "Reddit \u00b7 r/Googlebook",
+    "sourceUrl": "https://www.reddit.com/r/Googlebook/",
+    "author": "u/Street_Rub5238",
+    "subreddit": "r/Googlebook",
+    "isReddit": true,
+    "link": "https://www.reddit.com/r/Googlebook/comments/1yfvjp0/artcraft_on_googlebooks/",
+    "isoDate": "2026-12-08T11:54:03+00:00",
+    "timestamp": 1796730843000,
+    "category": "os",
+    "clusterId": "googlebook-platform-reviews",
+    "clusterTitle": "Googlebook Platform Hands-On & Industry Analysis",
+    "image": "browser_workspace.jpg",
+    "summary": "hello guys I'm a guy who didn't own any googlebooks but are pretty much interested and curious about these products and I wanted it to succeed more.. my question is, since lots of other people who keeps complaining about the availability of apps or desktop grade productivity apps",
+    "tags": [
+      "Reddit",
+      "r/Googlebook",
+      "Googlebooks"
+    ],
+    "relevance": 91,
+    "id": "gb-5"
   },
   {
     "title": "Acer Googlebook 14 launched with 120Hz touchscreen OLED display and Googlebook OS in India",
@@ -37,7 +130,55 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Hardware"
     ],
     "relevance": 81,
-    "id": "gb-2"
+    "id": "gb-6"
+  },
+  {
+    "title": "I caved. I bought the Lenovo 15 inch",
+    "source": "Reddit \u00b7 r/Googlebook",
+    "sourceUrl": "https://www.reddit.com/r/Googlebook/",
+    "author": "u/Yardbird-2470",
+    "subreddit": "r/Googlebook",
+    "isReddit": true,
+    "link": "https://www.reddit.com/r/Googlebook/comments/1yfjale/i_caved_i_bought_the_lenovo_15_inch/",
+    "isoDate": "2026-12-08T00:29:15+00:00",
+    "timestamp": 1796689755000,
+    "category": "hardware",
+    "clusterId": "lenovo-googlebook",
+    "clusterTitle": "Lenovo Googlebook 15 & Detachable Duet 13",
+    "image": "detachable_thumb.jpg",
+    "summary": "I wanted a Googlebook, then read about issues, then back off buying one, then did a ton more reading, followed along with the updates, had conversations with Gemini (who, by the way, acknowledges the issues). For power users, I can see the frustration. I'm not a power user. I spe",
+    "tags": [
+      "Reddit",
+      "r/Googlebook",
+      "Lenovo",
+      "Hardware"
+    ],
+    "relevance": 91,
+    "id": "gb-7"
+  },
+  {
+    "title": "How well do Android apps and the Linux environment hold up on Googlebook for daily work?",
+    "source": "Reddit \u00b7 r/Googlebook",
+    "sourceUrl": "https://www.reddit.com/r/Googlebook/",
+    "author": "u/Routine_Box4525",
+    "subreddit": "r/Googlebook",
+    "isReddit": true,
+    "link": "https://www.reddit.com/r/Googlebook/comments/1yfety5/how_well_do_android_apps_and_the_linux/",
+    "isoDate": "2026-12-07T21:13:41+00:00",
+    "timestamp": 1796678021000,
+    "category": "os",
+    "clusterId": "reddit-community-mods",
+    "clusterTitle": "Reddit Community Mods, Linux & Android Tools",
+    "image": "browser_workspace.jpg",
+    "summary": "Hey everyone, I\u2019m thinking about picking up a Googlebook mainly for browsing, writing, and light development work, and I\u2019d love to hear from people using one daily. How is the window scaling with Android apps right now, and does the Linux container feel smooth enough without drai",
+    "tags": [
+      "Reddit",
+      "r/Googlebook",
+      "Googlebook OS",
+      "Linux"
+    ],
+    "relevance": 91,
+    "id": "gb-8"
   },
   {
     "title": "Googlebook owners weigh in on the December update and what still needs fixing",
@@ -56,7 +197,101 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Googlebook OS"
     ],
     "relevance": 95,
-    "id": "gb-3"
+    "id": "gb-9"
+  },
+  {
+    "title": "Everyone\u2019s talked about Googlebook OS\u2019s rough edges\u2014here\u2019s what Google actually got right so far",
+    "source": "Reddit \u00b7 r/Googlebook",
+    "sourceUrl": "https://www.reddit.com/r/Googlebook/",
+    "author": "u/ozmox",
+    "subreddit": "r/Googlebook",
+    "isReddit": true,
+    "link": "https://www.reddit.com/r/Googlebook/comments/1yf56oo/everyones_talked_about_googlebook_oss_rough/",
+    "isoDate": "2026-12-07T14:55:30+00:00",
+    "timestamp": 1796655330000,
+    "category": "reviews",
+    "clusterId": "googlebook-platform-reviews",
+    "clusterTitle": "Googlebook Platform Hands-On & Industry Analysis",
+    "image": "browser_workspace.jpg",
+    "summary": "\u200bA lot of the discussion around Googlebook OS right now focuses on what's missing and where it feels half-baked after launching in October. Coming from daily-driving Linux on a ThinkPad X1 Carbon and a Bazzite desktop, the mobile lineage definitely shows through in places\u2014and tha",
+    "tags": [
+      "Reddit",
+      "r/Googlebook",
+      "Googlebooks"
+    ],
+    "relevance": 91,
+    "id": "gb-10"
+  },
+  {
+    "title": "Why people buying Googlebooks ?",
+    "source": "Reddit \u00b7 r/Googlebook",
+    "sourceUrl": "https://www.reddit.com/r/Googlebook/",
+    "author": "u/YldKat",
+    "subreddit": "r/Googlebook",
+    "isReddit": true,
+    "link": "https://www.reddit.com/r/Googlebook/comments/1yf0joa/why_people_buying_googlebooks/",
+    "isoDate": "2026-12-07T11:06:31+00:00",
+    "timestamp": 1796641591000,
+    "category": "reviews",
+    "clusterId": "googlebook-platform-reviews",
+    "clusterTitle": "Googlebook Platform Hands-On & Industry Analysis",
+    "image": "browser_workspace.jpg",
+    "summary": "I am rally curious, why people buying Googlebooks. Unlike Chromebook. It\u2019s expensive. Not many native Apps. Not much dev support. No Android Studio. Don\u2019t think many devices & drives support it. Etc.",
+    "tags": [
+      "Reddit",
+      "r/Googlebook",
+      "Googlebooks"
+    ],
+    "relevance": 91,
+    "id": "gb-11"
+  },
+  {
+    "title": "Feature request: Zen mode / hide tab bar option for the Linux Terminal app (plus notes from setting up Zellij + Nerd Fonts)",
+    "source": "Reddit \u00b7 r/Googlebook",
+    "sourceUrl": "https://www.reddit.com/r/Googlebook/",
+    "author": "u/xJerichoSwain",
+    "subreddit": "r/Googlebook",
+    "isReddit": true,
+    "link": "https://www.reddit.com/r/Googlebook/comments/1yeq9fc/feature_request_zen_mode_hide_tab_bar_option_for/",
+    "isoDate": "2026-12-07T01:19:20+00:00",
+    "timestamp": 1796606360000,
+    "category": "os",
+    "clusterId": "reddit-community-mods",
+    "clusterTitle": "Reddit Community Mods, Linux & Android Tools",
+    "image": "browser_workspace.jpg",
+    "summary": "I've been trying to get a clean, fullscreen terminal setup on my GoogleBook (Debian 13 arm64 VM) to SSH into a remote server running Zellij, and right now there's an annoying trade-off between the two modes: Default Terminal tab (ttyd) + Import custom font I found Settings -> App",
+    "tags": [
+      "Reddit",
+      "r/Googlebook",
+      "Googlebook OS",
+      "Linux"
+    ],
+    "relevance": 91,
+    "id": "gb-12"
+  },
+  {
+    "title": "FoldLink. Made a free app to use any Android phone on your Googlebook \u2014 resizable multi-window apps, DeX, synced clipboard & call control",
+    "source": "Reddit \u00b7 r/Googlebook",
+    "sourceUrl": "https://www.reddit.com/r/Googlebook/",
+    "author": "u/Amazing_Estimate_285",
+    "subreddit": "r/Googlebook",
+    "isReddit": true,
+    "link": "https://www.reddit.com/r/Googlebook/comments/1yeo0p5/foldlink_made_a_free_app_to_use_any_android_phone/",
+    "isoDate": "2026-12-06T23:33:38+00:00",
+    "timestamp": 1796600018000,
+    "category": "os",
+    "clusterId": "reddit-community-mods",
+    "clusterTitle": "Reddit Community Mods, Linux & Android Tools",
+    "image": "browser_workspace.jpg",
+    "summary": "Hi people! I've been building an app called FoldLink (I built to use my gbos-x86 laptop with my Z Fold 8) specifically to use any Android phone seamlessly from a Googlebook over Wi-Fi or USB-C \u2014 100% free, no ads, no root, and no terminal commands required . It's powered by scrcp",
+    "tags": [
+      "Reddit",
+      "r/Googlebook",
+      "Googlebook OS",
+      "Linux"
+    ],
+    "relevance": 91,
+    "id": "gb-13"
   },
   {
     "title": "The ASUS Googlebook 14 might just be the ultimate laptop for Android users",
@@ -75,7 +310,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "ASUS"
     ],
     "relevance": 81,
-    "id": "gb-4"
+    "id": "gb-14"
   },
   {
     "title": "Googlebook Weekly News Recap: November 30 \u2013 December 6, 2026",
@@ -94,7 +329,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Googlebook OS"
     ],
     "relevance": 81,
-    "id": "gb-5"
+    "id": "gb-15"
   },
   {
     "title": "Acer Googlebook 14 launched in India at \u20b91,49,999 with 3K 120Hz OLED touchscreen, Intel Core Ultra processors, and Gemini Intelligence",
@@ -115,7 +350,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Gemini AI"
     ],
     "relevance": 81,
-    "id": "gb-6"
+    "id": "gb-16"
   },
   {
     "title": "Acer Googlebook 14 Launches in India With OLED Touchscreen and Googlebook OS",
@@ -135,7 +370,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Hardware"
     ],
     "relevance": 81,
-    "id": "gb-7"
+    "id": "gb-17"
   },
   {
     "title": "The Dell XPS Googlebook is an incredible compact laptop saddled with the worst desktop OS",
@@ -154,7 +389,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Dell XPS"
     ],
     "relevance": 95,
-    "id": "gb-8"
+    "id": "gb-18"
   },
   {
     "title": "Googlebooks Receive a Hefty OS Update",
@@ -173,7 +408,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Googlebook OS"
     ],
     "relevance": 98,
-    "id": "gb-9"
+    "id": "gb-19"
   },
   {
     "title": "Acer Googlebook 14 Hits India With a Premium Price Tag",
@@ -193,7 +428,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Hardware"
     ],
     "relevance": 81,
-    "id": "gb-10"
+    "id": "gb-20"
   },
   {
     "title": "Googlebook OS December update: features for laptops",
@@ -212,7 +447,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Googlebook OS"
     ],
     "relevance": 81,
-    "id": "gb-11"
+    "id": "gb-21"
   },
   {
     "title": "Googlebook\u2019s December Update Adds Better File Tools and Gamepad Controls",
@@ -231,7 +466,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Googlebook OS"
     ],
     "relevance": 81,
-    "id": "gb-12"
+    "id": "gb-22"
   },
   {
     "title": "Googlebook Update Lets You Drag Windows Between Virtual Desktops",
@@ -251,7 +486,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Virtual Desks"
     ],
     "relevance": 81,
-    "id": "gb-13"
+    "id": "gb-23"
   },
   {
     "title": "Googlebook update brings back Caps Lock and adds network drives",
@@ -271,7 +506,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Caps Lock"
     ],
     "relevance": 81,
-    "id": "gb-14"
+    "id": "gb-24"
   },
   {
     "title": "Googlebook December Update Lets Users Reassign Quick Insert Key to Caps Lock and More",
@@ -291,7 +526,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Caps Lock"
     ],
     "relevance": 81,
-    "id": "gb-15"
+    "id": "gb-25"
   },
   {
     "title": "Samsung already made better Googlebooks years before Google did",
@@ -310,7 +545,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Platform"
     ],
     "relevance": 98,
-    "id": "gb-16"
+    "id": "gb-26"
   },
   {
     "title": "Googlebooks now let you remap Caps Lock",
@@ -330,7 +565,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Caps Lock"
     ],
     "relevance": 98,
-    "id": "gb-17"
+    "id": "gb-27"
   },
   {
     "title": "Acer launches Googlebook 14 convertible laptop in India at \u20b91,69,999",
@@ -350,7 +585,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Hardware"
     ],
     "relevance": 81,
-    "id": "gb-18"
+    "id": "gb-28"
   },
   {
     "title": "Asus Googlebook 14 Review: Light, premium, and pricey",
@@ -370,7 +605,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Review"
     ],
     "relevance": 81,
-    "id": "gb-19"
+    "id": "gb-29"
   },
   {
     "title": "Googlebook December 2026 Update Release Notes: 16 New Features, 31 Fixes",
@@ -389,7 +624,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Googlebook OS"
     ],
     "relevance": 81,
-    "id": "gb-20"
+    "id": "gb-30"
   },
   {
     "title": "Google Begins Rolling Out the December Update for Googlebook",
@@ -408,7 +643,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Googlebook OS"
     ],
     "relevance": 95,
-    "id": "gb-21"
+    "id": "gb-31"
   },
   {
     "title": "Googlebook December update keeps your Glowbar Disco going all night",
@@ -427,7 +662,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Googlebook OS"
     ],
     "relevance": 95,
-    "id": "gb-22"
+    "id": "gb-32"
   },
   {
     "title": "Google says it just fixed Googlebooks' biggest complaints in its December update",
@@ -447,7 +682,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Gemini AI"
     ],
     "relevance": 98,
-    "id": "gb-23"
+    "id": "gb-33"
   },
   {
     "title": "Googlebook\u2019s December update is a big step towards this platform growing up",
@@ -466,7 +701,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Googlebook OS"
     ],
     "relevance": 95,
-    "id": "gb-24"
+    "id": "gb-34"
   },
   {
     "title": "Google gives Googlebook OS some much-needed attention in big December update",
@@ -485,7 +720,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Googlebook OS"
     ],
     "relevance": 95,
-    "id": "gb-25"
+    "id": "gb-35"
   },
   {
     "title": "Googlebook December Update Adds Virtual Desks and SMB Shares",
@@ -505,7 +740,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Virtual Desks"
     ],
     "relevance": 81,
-    "id": "gb-26"
+    "id": "gb-36"
   },
   {
     "title": "Googlebook December update rolling out 48 new features & fixes: Better fingerprint unlock",
@@ -524,7 +759,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Googlebook OS"
     ],
     "relevance": 95,
-    "id": "gb-27"
+    "id": "gb-37"
   },
   {
     "title": "Googlebook\u2019s December update makes organizing, multitasking, and gaming easier.",
@@ -544,7 +779,55 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Virtual Desks"
     ],
     "relevance": 95,
-    "id": "gb-28"
+    "id": "gb-38"
+  },
+  {
+    "title": "Rolling out the Googlebook December update: Virtual desktop improvements, Files app upgrades, Quick Insert remapping, & more!",
+    "source": "Reddit \u00b7 r/Googlebook",
+    "sourceUrl": "https://www.reddit.com/r/Googlebook/",
+    "author": "u/MishaalRahman",
+    "subreddit": "r/Googlebook",
+    "isReddit": true,
+    "link": "https://www.reddit.com/r/Googlebook/comments/1yc16ji/rolling_out_the_googlebook_december_update/",
+    "isoDate": "2026-12-03T18:17:14+00:00",
+    "timestamp": 1796321834000,
+    "category": "os",
+    "clusterId": "december-os-update",
+    "clusterTitle": "Googlebook OS December 2026 Update Rollout",
+    "image": "keyboard_thumb.jpg",
+    "summary": "Hi Googlebook community, The team would like to thank you all again for continuing to share your feedback, bug reports, and feature requests with us since Googlebook launched! Over the past few weeks, we've been hard at work acting on the feedback you've shared here on r/Googlebo",
+    "tags": [
+      "Reddit",
+      "r/Googlebook",
+      "December Update",
+      "Googlebook OS"
+    ],
+    "relevance": 91,
+    "id": "gb-39"
+  },
+  {
+    "title": "New Update On Dell XPS Chromebook",
+    "source": "Reddit \u00b7 r/Googlebook",
+    "sourceUrl": "https://www.reddit.com/r/Googlebook/",
+    "author": "u/jdeslip",
+    "subreddit": "r/Googlebook",
+    "isReddit": true,
+    "link": "https://www.reddit.com/r/Googlebook/comments/1ybavf2/new_update_on_dell_xps_chromebook/",
+    "isoDate": "2026-12-02T21:14:04+00:00",
+    "timestamp": 1796246044000,
+    "category": "hardware",
+    "clusterId": "december-os-update",
+    "clusterTitle": "Googlebook OS December 2026 Update Rollout",
+    "image": "os_hero.jpg",
+    "summary": "I just got a new update on my Dell XPS Chromebook today. It brings the Android security level to December. It also brings some nice virtual desktop improvements. There is now a desktop toggle on the taskbar and you can now drag and drop windows between desktops. It also now appea",
+    "tags": [
+      "Reddit",
+      "r/Googlebook",
+      "December Update",
+      "Googlebook OS"
+    ],
+    "relevance": 91,
+    "id": "gb-40"
   },
   {
     "title": "ASUS Googlebook 14 Drops $300 to $999 for Cyber Monday; Tested Battery Misses 18-Hour Claim",
@@ -564,7 +847,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Gemini AI"
     ],
     "relevance": 81,
-    "id": "gb-29"
+    "id": "gb-41"
   },
   {
     "title": "Save Up to $500 on a New Chromebook or Googlebook With Best Buy's Cyber Monday Deals",
@@ -582,7 +865,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Hardware"
     ],
     "relevance": 95,
-    "id": "gb-30"
+    "id": "gb-42"
   },
   {
     "title": "Google Has Finally Fixed The Boot Loop Issue For Acer Googlebooks",
@@ -602,7 +885,79 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Hardware"
     ],
     "relevance": 98,
-    "id": "gb-31"
+    "id": "gb-43"
+  },
+  {
+    "title": "UPDATE: LineageOS for PC with GooglebookOS like interface",
+    "source": "Reddit \u00b7 r/Googlebook",
+    "sourceUrl": "https://www.reddit.com/r/Googlebook/",
+    "author": "u/mateusseiboth",
+    "subreddit": "r/Googlebook",
+    "isReddit": true,
+    "link": "https://www.reddit.com/r/Googlebook/comments/1y7jfnw/update_lineageos_for_pc_with_googlebookos_like/",
+    "isoDate": "2026-11-28T10:55:51+00:00",
+    "timestamp": 1795863351000,
+    "category": "os",
+    "clusterId": "reddit-community-mods",
+    "clusterTitle": "Reddit Community Mods, Linux & Android Tools",
+    "image": "ai_chip_thumb.jpg",
+    "summary": "First, thanks everyone for the logs and test, this will not be possible without all of you. I tested on a 2gb laptop (Celeron CPU) and work actually pretty well, trying this next week on 2 differents Chromebooks. ISO: https://sourceforge.net/projects/capivaos/files/android-17/ If",
+    "tags": [
+      "Reddit",
+      "r/Googlebook",
+      "Googlebook OS",
+      "Linux"
+    ],
+    "relevance": 91,
+    "id": "gb-44"
+  },
+  {
+    "title": "UPDATE: LineageOS 24 for PC",
+    "source": "Reddit \u00b7 r/Googlebook",
+    "sourceUrl": "https://www.reddit.com/r/Googlebook/",
+    "author": "u/mateusseiboth",
+    "subreddit": "r/Googlebook",
+    "isReddit": true,
+    "link": "https://www.reddit.com/r/Googlebook/comments/1y72ugg/update_lineageos_24_for_pc/",
+    "isoDate": "2026-11-27T20:12:31+00:00",
+    "timestamp": 1795810351000,
+    "category": "os",
+    "clusterId": "reddit-community-mods",
+    "clusterTitle": "Reddit Community Mods, Linux & Android Tools",
+    "image": "ai_chip_thumb.jpg",
+    "summary": "1- The Linux subsystem is working as it should; graphical applications install and run (Wayland and X11) 2- I added a new clipboard manager app because I always need one on the PCs I use. 3- We now have over-the-air (OTA) updates for the system and security patches 4- Wi-Fi now w",
+    "tags": [
+      "Reddit",
+      "r/Googlebook",
+      "Googlebook OS",
+      "Linux"
+    ],
+    "relevance": 91,
+    "id": "gb-45"
+  },
+  {
+    "title": "LineageOS 24 (Android 17) With Googlebook Interface",
+    "source": "Reddit \u00b7 r/Googlebook",
+    "sourceUrl": "https://www.reddit.com/r/Googlebook/",
+    "author": "u/mateusseiboth",
+    "subreddit": "r/Googlebook",
+    "isReddit": true,
+    "link": "https://www.reddit.com/r/Googlebook/comments/1y5f1fl/lineageos_24_android_17_with_googlebook_interface/",
+    "isoDate": "2026-11-25T18:35:22+00:00",
+    "timestamp": 1795631722000,
+    "category": "os",
+    "clusterId": "reddit-community-mods",
+    "clusterTitle": "Reddit Community Mods, Linux & Android Tools",
+    "image": "ai_chip_thumb.jpg",
+    "summary": "I've been working on a LineageOS build for x86_64 PCs, somewhat like Android-x86 or BlissOS, but using Google's Android desktop interface from Googlebook. ISO: https://sourceforge.net/projects/capivaos/files/android-17/ (Still uploading. SourceForge is painfully slow from where I",
+    "tags": [
+      "Reddit",
+      "r/Googlebook",
+      "Googlebook OS",
+      "Linux"
+    ],
+    "relevance": 91,
+    "id": "gb-46"
   },
   {
     "title": "Lenovo Googlebook 15 Review: Gorgeous Screen, Tough Sell",
@@ -623,7 +978,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Review"
     ],
     "relevance": 95,
-    "id": "gb-32"
+    "id": "gb-47"
   },
   {
     "title": "The complete list of Googlebook laptops, including Best Googlebooks",
@@ -641,7 +996,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Hardware"
     ],
     "relevance": 84,
-    "id": "gb-33"
+    "id": "gb-48"
   },
   {
     "title": "Googlebook: Better Now? No. \u2b50",
@@ -660,7 +1015,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Platform"
     ],
     "relevance": 95,
-    "id": "gb-34"
+    "id": "gb-49"
   },
   {
     "title": "Lenovo Googlebook 15 Review: Excellent Hardware Searching for an Operating System",
@@ -681,7 +1036,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Review"
     ],
     "relevance": 81,
-    "id": "gb-35"
+    "id": "gb-50"
   },
   {
     "title": "Review: Asus Googlebook 14 \u2014 great hardware from Asus, software needs some work Google",
@@ -701,7 +1056,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Review"
     ],
     "relevance": 81,
-    "id": "gb-36"
+    "id": "gb-51"
   },
   {
     "title": "The first Googlebook deals are here, slashing up to $300 off two 3K OLED models",
@@ -721,7 +1076,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "OLED"
     ],
     "relevance": 95,
-    "id": "gb-37"
+    "id": "gb-52"
   },
   {
     "title": "Lenovo\u2019s first detachable Googlebook just leaked, and it could launch in January",
@@ -741,7 +1096,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Hardware"
     ],
     "relevance": 81,
-    "id": "gb-38"
+    "id": "gb-53"
   },
   {
     "title": "Acer Googlebook 14 (2026) Review",
@@ -762,7 +1117,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Review"
     ],
     "relevance": 81,
-    "id": "gb-39"
+    "id": "gb-54"
   },
   {
     "title": "A 10th Wildcat Lake Googlebook just appeared, hinting at cheaper hardware",
@@ -781,7 +1136,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Platform"
     ],
     "relevance": 95,
-    "id": "gb-40"
+    "id": "gb-55"
   },
   {
     "title": "Lenovo's New Googlebook Blurs the Line Between a Laptop and Smartphone",
@@ -801,7 +1156,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Hardware"
     ],
     "relevance": 81,
-    "id": "gb-41"
+    "id": "gb-56"
   },
   {
     "title": "Acer Googlebook 14 review: What rotates in tablet mode",
@@ -822,7 +1177,30 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Review"
     ],
     "relevance": 81,
-    "id": "gb-42"
+    "id": "gb-57"
+  },
+  {
+    "title": "It's Better Together",
+    "source": "Reddit \u00b7 r/Googlebook",
+    "sourceUrl": "https://www.reddit.com/r/Googlebook/",
+    "author": "u/steelbreeze9",
+    "subreddit": "r/Googlebook",
+    "isReddit": true,
+    "link": "https://www.reddit.com/r/Googlebook/comments/1xxnx0u/its_better_together/",
+    "isoDate": "2026-11-16T12:17:20+00:00",
+    "timestamp": 1794831440000,
+    "category": "os",
+    "clusterId": "googlebook-platform-reviews",
+    "clusterTitle": "Googlebook Platform Hands-On & Industry Analysis",
+    "image": "browser_workspace.jpg",
+    "summary": "I love the idea of \"the laptop for Android users\", especially as it's Google's version of Android (limited as it is, it's my favorite) and one of my favorite things is using the same wallpaper, or something very similar, on my Pixel and Googlebook. The presets I used in AI wallpa",
+    "tags": [
+      "Reddit",
+      "r/Googlebook",
+      "Googlebooks"
+    ],
+    "relevance": 91,
+    "id": "gb-58"
   },
   {
     "title": "Acer Googlebook 14 Review: Promising, but Unfinished",
@@ -843,7 +1221,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Review"
     ],
     "relevance": 81,
-    "id": "gb-43"
+    "id": "gb-59"
   },
   {
     "title": "Acer Googlebook 14 review: the best starter Googlebook",
@@ -864,7 +1242,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Review"
     ],
     "relevance": 81,
-    "id": "gb-44"
+    "id": "gb-60"
   },
   {
     "title": "The first printing press in America came to Cambridge, in a later chapter the birthplace of Google Books",
@@ -884,7 +1262,31 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "AI & Publishing"
     ],
     "relevance": 75,
-    "id": "gb-45"
+    "id": "gb-61"
+  },
+  {
+    "title": "Lenovo Googlebook Duet 13",
+    "source": "Reddit \u00b7 r/Googlebook",
+    "sourceUrl": "https://www.reddit.com/r/Googlebook/",
+    "author": "u/steelbreeze9",
+    "subreddit": "r/Googlebook",
+    "isReddit": true,
+    "link": "https://www.reddit.com/r/Googlebook/comments/1xx8gz0/lenovo_googlebook_duet_13/",
+    "isoDate": "2026-11-15T22:18:44+00:00",
+    "timestamp": 1794781124000,
+    "category": "hardware",
+    "clusterId": "lenovo-googlebook",
+    "clusterTitle": "Lenovo Googlebook 15 & Detachable Duet 13",
+    "image": "detachable_thumb.jpg",
+    "summary": "Even Blass just posted these shots and now I'm wondering if I should return my XPS Googlebook and wait for this tablet instead. https://x.com/_evanblass_/status/2122041634141437995 The screen on the XPS is great, and I love that it's matte, but the Duet 13 has an OLED screen. Als",
+    "tags": [
+      "Reddit",
+      "r/Googlebook",
+      "Lenovo",
+      "Hardware"
+    ],
+    "relevance": 91,
+    "id": "gb-62"
   },
   {
     "title": "Dell XPS Googlebook Review: Compact, Capable, and Long-Lasting",
@@ -904,7 +1306,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Review"
     ],
     "relevance": 81,
-    "id": "gb-46"
+    "id": "gb-63"
   },
   {
     "title": "Lenovo Googlebook 15 Review: Great Hardware, Work-in-Progress OS",
@@ -925,7 +1327,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Review"
     ],
     "relevance": 81,
-    "id": "gb-47"
+    "id": "gb-64"
   },
   {
     "title": "Lenovo Googlebook 15 review: Google botched it, yet again",
@@ -947,7 +1349,55 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Gemini AI"
     ],
     "relevance": 81,
-    "id": "gb-48"
+    "id": "gb-65"
+  },
+  {
+    "title": "I bought, I rooted, and customize my Googlebook",
+    "source": "Reddit \u00b7 r/Googlebook",
+    "sourceUrl": "https://www.reddit.com/r/Googlebook/",
+    "author": "u/Ok-Equivalent2101",
+    "subreddit": "r/Googlebook",
+    "isReddit": true,
+    "link": "https://www.reddit.com/r/Googlebook/comments/1xtbivi/i_bought_i_rooted_and_customize_my_googlebook/",
+    "isoDate": "2026-11-11T07:25:42+00:00",
+    "timestamp": 1794381942000,
+    "category": "os",
+    "clusterId": "reddit-community-mods",
+    "clusterTitle": "Reddit Community Mods, Linux & Android Tools",
+    "image": "ai_chip_thumb.jpg",
+    "summary": "I've rooted my Googlebook with KernelSU and Shizuku via Google dev tools. Any apks y'all recommend? Anything I should test? What tweaks should I add? I'm trying to make this a full custom PC, I'm using the ASUS x86 Googlebook.",
+    "tags": [
+      "Reddit",
+      "r/Googlebook",
+      "Googlebook OS",
+      "Linux"
+    ],
+    "relevance": 91,
+    "id": "gb-66"
+  },
+  {
+    "title": "DoodlebookOS \u2014 A complete Material 3 Expressive desktop suite for KDE (Linux)",
+    "source": "Reddit \u00b7 r/Googlebook",
+    "sourceUrl": "https://www.reddit.com/r/Googlebook/",
+    "author": "u/Wait-Administrative",
+    "subreddit": "r/Googlebook",
+    "isReddit": true,
+    "link": "https://www.reddit.com/r/Googlebook/comments/1xspp7g/doodlebookos_a_complete_material_3_expressive/",
+    "isoDate": "2026-11-10T15:24:57+00:00",
+    "timestamp": 1794324297000,
+    "category": "os",
+    "clusterId": "reddit-community-mods",
+    "clusterTitle": "Reddit Community Mods, Linux & Android Tools",
+    "image": "browser_workspace.jpg",
+    "summary": "Hey everyone! \ud83d\udc4b Like many of you, I love Google's Material 3 Expressive design language on Pixel devices. So I created DoodlebookOS \u2014 a complete open-source desktop experience bringing that clean, unified Pixel aesthetic to PCs and laptops. Highlights: Material You Aesthetic: The",
+    "tags": [
+      "Reddit",
+      "r/Googlebook",
+      "Googlebook OS",
+      "Linux"
+    ],
+    "relevance": 91,
+    "id": "gb-67"
   },
   {
     "title": "Googlebooks Get Their First Big Update With RAM, Security Boosts",
@@ -967,7 +1417,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Googlebook OS"
     ],
     "relevance": 98,
-    "id": "gb-49"
+    "id": "gb-68"
   },
   {
     "title": "Google confirms 'detachable screens' are the next step for Googlebooks",
@@ -987,7 +1437,31 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Hardware"
     ],
     "relevance": 84,
-    "id": "gb-50"
+    "id": "gb-69"
+  },
+  {
+    "title": "The Googlebook November update is rolling out with many bug fixes and improvements!",
+    "source": "Reddit \u00b7 r/Googlebook",
+    "sourceUrl": "https://www.reddit.com/r/Googlebook/",
+    "author": "u/MishaalRahman",
+    "subreddit": "r/Googlebook",
+    "isReddit": true,
+    "link": "https://www.reddit.com/r/Googlebook/comments/1xowmi0/the_googlebook_november_update_is_rolling_out/",
+    "isoDate": "2026-11-05T22:42:13+00:00",
+    "timestamp": 1793918533000,
+    "category": "os",
+    "clusterId": "december-os-update",
+    "clusterTitle": "Googlebook OS December 2026 Update Rollout",
+    "image": "os_hero.jpg",
+    "summary": "Hi Googlebook community, The team would like to thank you all for continuing to share your feedback, bug reports, and suggestions with us since Googlebook launched! Following our first round of updates for Googlebook OS and Chrome Browser in October, the Googlebook engineering an",
+    "tags": [
+      "Reddit",
+      "r/Googlebook",
+      "December Update",
+      "Googlebook OS"
+    ],
+    "relevance": 91,
+    "id": "gb-70"
   },
   {
     "title": "KU Leuven Libraries and Google digitise more than 100,000 books",
@@ -1007,7 +1481,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "AI & Publishing"
     ],
     "relevance": 75,
-    "id": "gb-51"
+    "id": "gb-71"
   },
   {
     "title": "Complutense Library and Google Celebrate 20 Years of Digitization",
@@ -1027,7 +1501,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "AI & Publishing"
     ],
     "relevance": 75,
-    "id": "gb-52"
+    "id": "gb-72"
   },
   {
     "title": "Googlebooks mark the end of the old Google",
@@ -1046,7 +1520,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Platform"
     ],
     "relevance": 98,
-    "id": "gb-53"
+    "id": "gb-73"
   },
   {
     "title": "I think Google has a bit of an SEO problem with \u2018Googlebooks.\u2019",
@@ -1066,7 +1540,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "AI & Publishing"
     ],
     "relevance": 98,
-    "id": "gb-54"
+    "id": "gb-74"
   },
   {
     "title": "Publishers Launch New Lawsuit Against Google for Using Digital Google Books Archive to Train AI",
@@ -1087,7 +1561,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Gemini AI"
     ],
     "relevance": 89,
-    "id": "gb-55"
+    "id": "gb-75"
   },
   {
     "title": "Book publishers sue Google for copyright infringement over Gemini AI training on Google Books",
@@ -1108,7 +1582,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Gemini AI"
     ],
     "relevance": 89,
-    "id": "gb-56"
+    "id": "gb-76"
   },
   {
     "title": "Google Books Overview 2026: Digital Library System, Features and Knowledge Access",
@@ -1128,7 +1602,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "AI & Publishing"
     ],
     "relevance": 75,
-    "id": "gb-57"
+    "id": "gb-77"
   },
   {
     "title": "Googlebooks Are Not Google Books",
@@ -1148,7 +1622,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "AI & Publishing"
     ],
     "relevance": 84,
-    "id": "gb-58"
+    "id": "gb-78"
   },
   {
     "title": "Googlebooks Are Not Google Books: Untangling Google's New Laptop Brand",
@@ -1168,7 +1642,7 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "AI & Publishing"
     ],
     "relevance": 84,
-    "id": "gb-59"
+    "id": "gb-79"
   },
   {
     "title": "Google unveils Googlebook, a new line of AI-native laptops with Magic Pointer",
@@ -1188,6 +1662,6 @@ window.GOOGLEBOOKS_SEED_ARTICLES = [
       "Googlebook OS"
     ],
     "relevance": 95,
-    "id": "gb-60"
+    "id": "gb-80"
   }
 ];

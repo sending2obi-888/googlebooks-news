@@ -202,6 +202,74 @@ function parseRssXml(xml) {
   return items;
 }
 
+function parseRedditJsonItems(jsonStr) {
+  let data;
+  try {
+    data = JSON.parse(jsonStr);
+  } catch (_) {
+    return [];
+  }
+  if (!data || !Array.isArray(data.items)) return [];
+
+  const posts = [];
+  for (const it of data.items) {
+    if (!it || !it.title) continue;
+    const title = decodeXmlEntities(String(it.title)).replace(/\u200b/g, '').trim();
+    const link = String(it.link || '');
+    const subMatch = link.match(/reddit\.com\/(r\/[^/]+)\//i);
+    const subreddit = subMatch ? subMatch[1] : 'r/Googlebook';
+    const tl = title.toLowerCase();
+    if (subreddit.toLowerCase() !== 'r/googlebook' && !tl.includes('googlebook')) continue;
+
+    const author = String(it.author || '').replace(/^\/u\//i, 'u/').trim();
+    const rawHtml = String(it.content || it.description || '');
+    const plain = decodeXmlEntities(rawHtml.replace(/<[^>]+>/g, ' '))
+      .replace(/submitted by\s+\/u\/\S+[\s\S]*/i, '')
+      .replace(/\[link\]|\[comments\]/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    const rawDate = String(it.pubDate || '').trim();
+    const normDate = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(rawDate)
+      ? rawDate.replace(' ', 'T') + 'Z'
+      : rawDate;
+    const parsedTs = Date.parse(normDate);
+    const timestamp = Number.isNaN(parsedTs) ? Date.now() : parsedTs;
+
+    const meta = classifyLiveItem(title, 'Reddit · ' + subreddit);
+    if (/linux|lineageos|root|foldlink|terminal|doodlebook/.test(tl)) {
+      meta.clusterId = 'reddit-community-mods';
+      meta.clusterTitle = 'Reddit Community Mods, Linux & Android Tools';
+      meta.image = 'ai_chip_thumb.jpg';
+      if (!meta.tags.includes('Linux')) meta.tags.push('Linux');
+    }
+    const tags = Array.from(new Set(['Reddit', subreddit, ...meta.tags]));
+    const summary = plain && plain.toLowerCase() !== 'comments'
+      ? plain.slice(0, 280)
+      : `Community discussion thread on ${subreddit}${author ? ' posted by ' + author : ''} covering Googlebooks hardware, OS updates, and daily workflows.`;
+
+    posts.push({
+      title,
+      source: `Reddit · ${subreddit}`,
+      sourceUrl: `https://www.reddit.com/${subreddit}/`,
+      author,
+      subreddit,
+      isReddit: true,
+      link: link || 'https://www.reddit.com/r/Googlebook/',
+      isoDate: new Date(timestamp).toISOString(),
+      timestamp,
+      category: meta.category === 'google_books' ? 'reviews' : meta.category,
+      clusterId: meta.clusterId,
+      clusterTitle: meta.clusterTitle,
+      image: meta.image,
+      summary,
+      tags,
+      relevance: subreddit.toLowerCase() === 'r/googlebook' ? 91 : 87
+    });
+  }
+  return posts;
+}
+
 async function aggregateLiveGooglebooksNews(customQuery) {
   const cacheKey = customQuery || '__default__';
   const cached = rssCache.get(cacheKey);
@@ -213,30 +281,58 @@ async function aggregateLiveGooglebooksNews(customQuery) {
     ? [`Googlebooks ${customQuery}`, `Googlebook ${customQuery}`]
     : ['Googlebooks', 'Googlebook OS update', 'Googlebook laptop', 'Googlebook review'];
 
-  const results = await Promise.allSettled(
-    queries.map((q) => {
-      const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=en-US&gl=US&ceid=US:en`;
-      return fetchUrl(rssUrl);
-    })
-  );
+  const redditFeeds = customQuery
+    ? [`https://www.reddit.com/search.rss?q=${encodeURIComponent('Googlebook ' + customQuery)}&sort=new`]
+    : [
+        'https://www.reddit.com/r/Googlebook/new/.rss',
+        'https://www.reddit.com/r/Googlebook/.rss',
+        'https://www.reddit.com/search.rss?q=%22Googlebooks%22+OR+%22Googlebook%22&sort=new'
+      ];
+
+  const [newsResults, redditResults] = await Promise.all([
+    Promise.allSettled(
+      queries.map((q) => {
+        const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=en-US&gl=US&ceid=US:en`;
+        return fetchUrl(rssUrl);
+      })
+    ),
+    Promise.allSettled(
+      redditFeeds.map((rf) => {
+        const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rf)}`;
+        return fetchUrl(apiUrl);
+      })
+    )
+  ]);
 
   const seen = new Set();
   const merged = [];
 
-  for (const res of results) {
+  for (const res of newsResults) {
     if (res.status === 'fulfilled') {
       const parsed = parseRssXml(res.value);
       for (const item of parsed) {
-        const norm = item.title.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 48);
-        if (seen.has(norm)) continue;
-        seen.add(norm);
+        const key = 'nw:' + item.title.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 48);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        merged.push(item);
+      }
+    }
+  }
+
+  for (const res of redditResults) {
+    if (res.status === 'fulfilled') {
+      const parsed = parseRedditJsonItems(res.value);
+      for (const item of parsed) {
+        const key = 'rd:' + item.title.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 48);
+        if (seen.has(key)) continue;
+        seen.add(key);
         merged.push(item);
       }
     }
   }
 
   merged.sort((a, b) => b.timestamp - a.timestamp);
-  const numbered = merged.slice(0, 75).map((item, idx) => ({
+  const numbered = merged.slice(0, 95).map((item, idx) => ({
     id: `live-${idx + 1}`,
     ...item
   }));
