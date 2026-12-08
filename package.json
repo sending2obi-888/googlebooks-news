@@ -1,0 +1,10 @@
+{
+  "name": "googlebooks-news",
+  "version": "1.0.0",
+  "description": "Google News-inspired news aggregator for Googlebooks with live RSS aggregation, sorting, and multi-keyword filtering",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}
